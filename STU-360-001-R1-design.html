@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پرونده جامع هنرجو — مرجع طراحی</title>
+<style>
+:root{--ink:#17263d;--muted:#66768c;--line:#e4e9f1;--bg:#f3f6fb;--blue:#2859bd;--good:#16744c;--bad:#b43243;--warn:#946009;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.85 Tahoma,"Vazirmatn",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}h1,h2,h3,p{margin:0}h1{font-size:23px}h2{font-size:17px;font-weight:700}h3{font-size:14px}small,.muted{color:var(--muted);font-size:12px}.num{font-variant-numeric:tabular-nums}
+header{background:#18335b;color:#fff;padding:14px max(20px,calc((100vw - 1140px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+header span{font-size:12px;color:#dce7f9}main{max-width:1180px;margin:auto;padding:24px 20px 40px}
+.titlebar,.cardhead,.identity,.profiletop,.filters,.legend,.moneyrow,.statusrow{display:flex;align-items:center;gap:12px}.titlebar,.cardhead,.profiletop,.moneyrow{justify-content:space-between}
+.titlebar{margin-bottom:16px}.box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 12px #20365606;padding:20px;min-width:0}
+.profile{padding:20px;margin-bottom:16px}.profiletop{align-items:flex-start}.avatar{width:64px;height:64px;display:grid;place-items:center;flex:none;border-radius:18px;background:#e8efff;color:#2859bd;font-size:26px;font-weight:bold}
+.name{font-size:22px;line-height:1.55}.statusrow{margin-top:7px;flex-wrap:wrap;gap:7px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:30px;font-size:11px;padding:3px 10px;line-height:1.65;background:#edf2f7;color:#526174;white-space:nowrap}.good{color:var(--good);background:#e8f6ee}.bad{color:var(--bad);background:#fff0f2}.warn{color:var(--warn);background:#fff5e0}.blue{color:var(--blue);background:#edf3ff}
+.search{display:flex;gap:7px;align-items:center}.search input{width:220px}
+.filters{margin-top:17px;padding-top:16px;border-top:1px solid var(--line);align-items:end;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:135px}.field label{font-size:12px;color:var(--muted)}
+input,select{height:39px;border:1px solid #dce3ed;border-radius:9px;background:#fff;color:var(--ink);padding:0 11px;min-width:0}
+.btn{display:inline-flex;justify-content:center;align-items:center;border:1px solid transparent;border-radius:9px;padding:8px 14px;background:var(--blue);color:white;white-space:nowrap;font-weight:bold;font-size:12px;min-height:39px}
+.btn.secondary{background:#fff;border-color:#dbe3ee;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.kpi{padding:17px 18px;border:1px solid var(--line);border-radius:14px;background:white;min-width:0;box-shadow:0 3px 10px #20365606}
+.kpi .label{font-size:12px;color:var(--muted);font-weight:bold}.kpi .value{font-size:29px;font-weight:800;line-height:1.7;letter-spacing:-.7px;overflow-wrap:anywhere}.kpi .value small{font-size:12px;font-weight:normal;letter-spacing:0}.kpi .sub{font-size:11px;color:var(--muted)}
+.kpi .positive{color:var(--good)}.kpi .negative{color:var(--bad)}.kpi .warning{color:var(--warn)}
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:14px;align-items:start}
+.cardhead{margin-bottom:14px;align-items:flex-start}.cardhead h2{line-height:1.5}.legend{gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:8px 0}.legend i{width:9px;height:9px;display:inline-block;margin-left:4px;border-radius:3px}
+.present{background:#43a879}.absent{background:#df6874}.late{background:#e9b64e}
+.chart{margin-top:8px}.chartrow{display:grid;grid-template-columns:43px minmax(0,1fr) 32px;gap:9px;align-items:center;margin:15px 0}.chartrow>span{font-size:12px}.track{height:22px;background:#f0f3f7;border-radius:5px;display:flex;overflow:hidden}.track span{height:100%;display:block}.chartrow strong{font-size:12px;text-align:left}.axis{margin:0 52px 0 32px;display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px;text-align:right}th{font-size:11px;color:var(--muted);font-weight:normal;background:#f5f7fb}td,th{padding:9px 10px;border-bottom:1px solid #ebeff5}th:first-child{border-radius:7px 0 0 0}tr:last-child td{border-bottom:0}td:last-child,th:last-child{text-align:left}.grade-value{font-size:14px;font-weight:bold}.grade-line{height:5px;background:#eef2f8;overflow:hidden;border-radius:6px;margin-top:3px;max-width:115px}.grade-line i{height:100%;display:block;background:#6c8cda;border-radius:6px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-size:12px;color:var(--blue);font-weight:bold}.detail{margin-top:10px}
+.eventlist{list-style:none;padding:0;margin:0}.eventlist li{position:relative;margin-right:5px;padding:0 22px 18px 0;border-right:1px solid #dfe6ef;line-height:1.65}.eventlist li:last-child{padding-bottom:0;border-color:transparent}.eventlist li:before{content:"";position:absolute;right:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:#6086cc;box-shadow:0 0 0 3px white}.eventlist li.positive:before{background:#43a879}.eventlist li.negative:before{background:#df6874}.eventlist li.warning:before{background:#e9b64e}
+.event-title{font-size:13px;font-weight:bold}.eventlist time{font-size:11px;color:var(--muted)}.minirow{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px 0;border-bottom:1px solid #edf0f5}.minirow:last-child{border-bottom:0}.minirow span:first-child{font-size:12px;color:var(--muted)}.moneyrow{padding:9px 0;border-bottom:1px solid #edf0f5}.moneyrow:last-child{border-bottom:0}.moneyrow strong{font-size:14px}
+.footer-note{text-align:center;font-size:11px;color:var(--muted);margin-top:16px}
+@media (max-width:780px){main{padding:15px 12px 24px}.titlebar h1{font-size:19px}.split{grid-template-columns:1fr}.profiletop{flex-direction:column}.search,.search input{width:100%}.search input{flex:1}.filters{display:grid;grid-template-columns:1fr 1fr}.field:first-child{grid-column:1/-1}.field{min-width:0}.filters .btn{width:100%}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:12px}.kpi .value{font-size:24px}.kpi .label{font-size:11px}.box{padding:15px}.name{font-size:19px}.avatar{width:54px;height:54px;font-size:23px}.titlebar{flex-wrap:wrap}header{padding:12px}.chartrow{gap:7px}}
+@media(max-width:350px){.kpi .value{font-size:21px}.filters{grid-template-columns:1fr}.field:first-child{grid-column:auto}.avatar{width:44px;height:44px}.name{font-size:17px}}
+@media print{@page{size:A4;margin:11mm}body{background:white;font-size:10px}header,.titlebar .btn,.search,.filters,.footer-note{display:none}main{padding:0;max-width:none}.box,.kpi{box-shadow:none;padding:10px;break-inside:avoid}.split{display:block}.split>.box{margin-bottom:10px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi .value{font-size:20px}tbody tr{break-inside:avoid}.track,.grade-line,.pill{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><strong>سامانه هنرستان فرصت شیرازی</strong><span>پنل مدیریت</span></header>
+<main>
+<div class="titlebar"><div><h1>پرونده جامع هنرجو</h1><p class="muted">نمونهٔ طراحی — همه اطلاعات ساختگی هستند</p></div><button class="btn secondary" onclick="window.print()">چاپ A4</button></div>
+<section class="box profile">
+<div class="profiletop">
+<div class="identity"><div class="avatar" aria-label="جای تصویر هنرجو">ع</div><div><h2 class="name">علی رضایی</h2><p>یازدهم شبکه و نرم‌افزار A <span class="muted">· ۰۰۰۴۲</span></p><div class="statusrow"><span class="pill good">هنرجوی فعال</span><span class="pill good">پنل فعال</span><span class="pill blue">ثبت‌نام تکمیل‌شده</span></div></div></div>
+<div class="search"><input aria-label="نام یا کد هنرجو" placeholder="نام یا کد هنرجو"><button type="button" class="btn secondary" disabled title="مرجع بصری">جست‌وجو</button></div>
+</div>
+<div class="filters">
+<div class="field"><label for="year">سال تحصیلی</label><select id="year"><option>۱۴۰۵–۱۴۰۶</option></select></div>
+<div class="field"><label for="from">از تاریخ</label><input id="from" dir="ltr" value="۱۴۰۵/۰۷/۰۱"></div>
+<div class="field"><label for="to">تا تاریخ</label><input id="to" dir="ltr" value="۱۴۰۵/۰۹/۳۰"></div>
+<button class="btn" type="button" disabled title="مرجع بصری">نمایش پرونده</button>
+</div>
+</section>
+<section class="kpis" aria-label="خلاصه وضعیت">
+<div class="kpi"><div class="label">میانگین نمرات</div><div class="value positive">۱۷٫۸۵ <small>از ۲۰</small></div><div class="sub">۱۲ درس دارای نمره · نمونه نمایشی</div></div>
+<div class="kpi"><div class="label">نرخ حضور ثبت‌شده</div><div class="value positive">۹۳٪</div><div class="sub">۲۳۸ زنگ حضور از ۲۵۶ رکورد</div></div>
+<div class="kpi"><div class="label">غیبت ثبت‌شده</div><div class="value negative">۱۸ <small>زنگ</small></div><div class="sub">تفکیک موجه و غیرموجه در صورت ثبت</div></div>
+<div class="kpi"><div class="label">تأخیر</div><div class="value warning">۵ <small>مورد</small></div><div class="sub">در بازه گزارش</div></div>
+<div class="kpi"><div class="label">موارد انضباطی</div><div class="value">۳ <small>مورد</small></div><div class="sub">۲ تذکر · ۱ تشویق</div></div>
+<div class="kpi"><div class="label">مانده بدهی</div><div class="value">۸۵۰٬۰۰۰ <small>تومان</small></div><div class="sub">کل سال تحصیلی انتخابی</div></div>
+</section>
+<div class="split">
+<section class="box"><div class="cardhead"><div><h2>روند حضور ماهانه</h2><small>تفکیک وضعیت‌های ثبت‌شده به زنگ</small></div></div>
+<div class="legend"><span><i class="present"></i>حاضر</span><span><i class="absent"></i>غایب</span><span><i class="late"></i>تأخیر</span></div>
+<div class="chart" role="img" aria-label="مهر: ۷۶ حاضر، ۸ غایب، ۲ تأخیر؛ آبان: ۸۲ حاضر، ۵ غایب، ۲ تأخیر؛ آذر: ۷۵ حاضر، ۵ غایب، ۱ تأخیر">
+<div class="chartrow"><span>مهر</span><div class="track"><span class="present" style="width:76%" title="۷۶ حاضر"></span><span class="absent" style="width:8%" title="۸ غایب"></span><span class="late" style="width:2%" title="۲ تأخیر"></span></div><strong>۸۶</strong></div>
+<div class="chartrow"><span>آبان</span><div class="track"><span class="present" style="width:82%" title="۸۲ حاضر"></span><span class="absent" style="width:5%" title="۵ غایب"></span><span class="late" style="width:2%" title="۲ تأخیر"></span></div><strong>۸۹</strong></div>
+<div class="chartrow"><span>آذر</span><div class="track"><span class="present" style="width:75%" title="۷۵ حاضر"></span><span class="absent" style="width:5%" title="۵ غایب"></span><span class="late" style="width:1%" title="۱ تأخیر"></span></div><strong>۸۱</strong></div>
+<div class="axis"><span>۰</span><span>۲۵</span><span>۵۰</span><span>۷۵</span><span>۱۰۰</span></div>
+</div>
+<details><summary>جزئیات آماری ماهانه</summary><div class="detail"><table><thead><tr><th>ماه</th><th>حاضر</th><th>غایب</th><th>تأخیر</th></tr></thead><tbody><tr><td>مهر</td><td>۷۶</td><td>۸</td><td>۲</td></tr><tr><td>آبان</td><td>۸۲</td><td>۵</td><td>۲</td></tr><tr><td>آذر</td><td>۷۵</td><td>۵</td><td>۱</td></tr></tbody></table></div></details>
+<details><summary>حضور به تفکیک درس</summary><div class="detail"><table><thead><tr><th>درس</th><th>حاضر</th><th>غایب</th><th>تأخیر</th></tr></thead><tbody><tr><td>طراحی سایت</td><td>۳۷</td><td>۲</td><td>۱</td></tr><tr><td>دانش فنی</td><td>۲۳</td><td>۲</td><td>۰</td></tr><tr><td>ریاضی</td><td>۲۱</td><td>۳</td><td>۲</td></tr></tbody></table><small>سه درس از نمونهٔ نمایشی</small></div></details>
+</section>
+<section class="box"><div class="cardhead"><div><h2>وضعیت تحصیلی</h2><small>میانگین نمرات ثبت‌شده از ۲۰</small></div></div>
+<table><thead><tr><th>درس</th><th>نمره</th></tr></thead><tbody>
+<tr><td>طراحی سایت<div class="grade-line"><i style="width:95%"></i></div></td><td class="grade-value">۱۹</td></tr>
+<tr><td>دانش فنی<div class="grade-line"><i style="width:90%"></i></div></td><td class="grade-value">۱۸</td></tr>
+<tr><td>ریاضی<div class="grade-line"><i style="width:77.5%"></i></div></td><td class="grade-value">۱۵٫۵</td></tr>
+<tr><td>زبان انگلیسی<div class="grade-line"><i style="width:80%"></i></div></td><td class="grade-value">۱۶</td></tr>
+</tbody></table>
+<details><summary>جزئیات ارزشیابی‌ها و نمرات</summary><div class="detail"><table><thead><tr><th>ارزشیابی</th><th>نمره</th><th>وزن</th></tr></thead><tbody><tr><td>طراحی سایت · تمرین عملی</td><td>۱۹ از ۲۰</td><td>۲</td></tr><tr><td>طراحی سایت · آزمون</td><td>۱۹ از ۲۰</td><td>۱</td></tr></tbody></table></div></details>
+</section>
+</div>
+<div class="split">
+<section class="box"><div class="cardhead"><h2>انضباط و تشویق‌ها</h2><div class="statusrow"><span class="pill good">۱ تشویق</span><span class="pill warn">۲ تذکر</span></div></div>
+<div class="minirow"><span>۲۰ آذر</span><strong>فعالیت مؤثر در کلاس</strong><span class="pill good">تشویق</span></div>
+<div class="minirow"><span>۱۲ آذر</span><strong>رعایت نکردن مقررات کلاس</strong><span class="pill warn">تذکر</span></div>
+<div class="minirow"><span>۲۸ آبان</span><strong>عدم رعایت نظم</strong><span class="pill warn">تذکر</span></div>
+</section>
+<section class="box"><div class="cardhead"><div><h2>خلاصه مالی</h2><small>کل سال تحصیلی · تومان</small></div></div>
+<div class="moneyrow"><span class="muted">مجموع هزینه‌ها</span><strong>۲٬۸۵۰٬۰۰۰</strong></div><div class="moneyrow"><span class="muted">پرداختی</span><strong>۲٬۰۰۰٬۰۰۰</strong></div><div class="moneyrow"><span class="muted">مانده بدهی</span><strong style="color:var(--bad)">۸۵۰٬۰۰۰</strong></div>
+</section>
+</div>
+<div class="split">
+<section class="box"><div class="cardhead"><div><h2>آخرین رویدادها</h2><small>از جدیدترین به قدیمی‌ترین</small></div></div>
+<ul class="eventlist"><li class="negative"><div class="event-title">غیبت در درس ریاضی</div><time>۲۵ آذر ۱۴۰۵</time></li><li><div class="event-title">ثبت نمره طراحی سایت: ۱۹</div><time>۲۳ آذر ۱۴۰۵</time></li><li class="positive"><div class="event-title">تشویق بابت فعالیت کلاسی</div><time>۲۰ آذر ۱۴۰۵</time></li><li><div class="event-title">ثبت پرداخت شهریه</div><time>۱۸ آذر ۱۴۰۵</time></li></ul>
+<details><summary>مشاهده سایر رویدادها</summary><div class="detail muted">در نسخه عملیاتی، رویدادهای باقی‌مانده از داده واقعی نمایش داده می‌شوند.</div></details>
+</section>
+<section class="box"><div class="cardhead"><h2>ثبت‌نام و سوابق آموزشی</h2></div>
+<div class="minirow"><span>وضعیت ثبت‌نام</span><span class="pill good">تکمیل‌شده</span></div><div class="minirow"><span>حساب هنرجو</span><span class="pill good">فعال</span></div><div class="minirow"><span>کلاس در بازه</span><strong>یازدهم شبکه A</strong></div><details><summary>سابقه عضویت کلاس</summary><div class="detail">یازدهم شبکه و نرم‌افزار A · از ۱۴۰۵/۰۷/۰۱</div></details>
+</section>
+</div>
+<p class="footer-note">نمونه مرجع طراحی STU-360-001-R1 · بدون اتصال به دیتابیس</p>
+</main>
+</body>
+</html>
