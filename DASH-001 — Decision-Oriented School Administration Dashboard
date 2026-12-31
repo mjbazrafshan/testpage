@@ -1,0 +1,215 @@
+# DASH-001 — Decision-Oriented School Administration Dashboard
+
+## Baseline
+
+Repository: mjbazrafshan/school-attendance-v7-10-1
+Branch: fix/att-ux-001
+Approved HEAD: 2c1e28de170dfaee6e1b52a682a28418f7272a4f
+
+Preserve the pending approved qa.yml change restricting
+7.13.1 artifact publication to its original release commit.
+
+Preserve all approved PER-TEACH-001 and STU-360 changes.
+
+## 1. Design reference
+
+The attached School-Admin-Dashboard-7.13.2-R4.html is
+the final owner-approved visual and statistical specification.
+
+SHA-256:
+14dce93d69c8be743673c0154d5e4f5b531244a9c3527c434c5f6246046b1700
+
+Implement its layout, Persian RTL presentation,
+responsive behavior, visual hierarchy, charts,
+navigation tabs, search, filters, drill-down dialogs,
+accessibility and print layout.
+
+Do not redesign or simplify the approved interface.
+Preserve existing application navigation and permissions.
+Remove all mock data, demo scenarios and preview labels.
+
+Integrate the dashboard into the existing administrator
+landing page. Preserve teacher and student redirects.
+
+## 2. Attendance overview
+
+Use real, validated application data.
+
+Attendance completion:
+- Count unique eligible elapsed lessons.
+- Count completed, missing, incomplete and conflicting
+  sessions separately and consistently.
+- Exclude future and cancelled lessons.
+- Never count a co-teaching lesson twice.
+- Report verified scope versus total scope explicitly.
+
+Attendance rate:
+- Present and late records divided by valid recorded
+  present, late and absent records.
+- Missing records must never be treated as absence.
+- Mark low-coverage results as preliminary.
+
+Historical comparison:
+- Previous 20 instructional days, comparable time cutoff.
+- Exclude today from the reference period.
+- At least 10 verified days with coverage >= 90%.
+- Calculate weighted aggregate rates, not simple
+  averages of daily percentages.
+- Display insufficient data when evidence is unavailable.
+
+Render the 5-day and 10-day trend using real verified
+historical evidence. Never fabricate historical schedules
+or rosters from current data.
+
+Handle zero denominators and missing evidence explicitly.
+
+## 3. Actionable follow-up
+
+Implement:
+- Missing, incomplete and conflicting attendance queue.
+- Responsible primary teacher and co-teacher.
+- Class, subject, shift, lesson and precise issue.
+- Search, filters and drill-down details.
+- Unique students with recorded absence today.
+- Full-day, partial-day and unknown absence classification.
+
+Full-day absence requires an ended school day and
+complete verified absence across all expected lessons.
+Partial absence requires recorded presence and absence.
+Unresolved cases must remain unknown.
+
+Repeated absence:
+- Previous 20 instructional days.
+- At least 10 verified student-days.
+- Individual coverage >= 90%.
+- Absence rate >= 10%.
+
+Link to existing authorized operational pages and
+the student comprehensive profile where appropriate.
+
+## 4. Specialized dashboard tabs
+
+Implement all eight approved R4 sections using existing
+application data and services:
+
+- Overview
+- Attendance
+- Education
+- Workshops
+- Personnel
+- Discipline
+- Finance
+- Administration
+
+Education:
+Use valid comparable grades and verified weighting rules.
+Do not present unofficial averages as official GPA.
+Show grade completion only if expected grades can be
+established reliably.
+
+Workshops:
+Count unique scheduled workshop lessons and genuine
+room scheduling conflicts. Do not equate scheduling
+with actual workshop operation or equipment readiness.
+
+Personnel:
+Respect PER-TEACH-001.
+Executive positions and teaching responsibilities are
+independent. Count each person once in total personnel.
+Derive expected presence from valid teaching schedules
+and administrative workdays, using a distinct-person union.
+Keep missing personnel attendance separate from absence.
+Do not alter operational attendance policies in this task.
+
+Discipline:
+Exclude voided records. Distinguish event counts from
+unique students. Do not invent risk scores.
+
+Finance:
+Reuse existing approved FinanceLedger/reporting services.
+Respect school-year boundaries, adjustments, refunds,
+receivables, overdue installments and separate credits.
+Never duplicate or rewrite financial ledger logic.
+
+Administration:
+Provide meaningful student account and readiness metrics.
+Do not reintroduce obsolete maintenance warnings removed
+by CLEAN-002.
+
+## 5. Architecture and security
+
+- Reuse existing validated attendance history services,
+  schedule helpers, financial services and permission rules.
+- Separate statistical calculations from presentation.
+- Enforce authorization on the server for every dataset,
+  detail endpoint and sensitive financial field.
+- Escape all dynamic content and avoid unsafe innerHTML.
+- Make the dashboard read-only.
+- No database migrations or new tables.
+- No external CDN or unnecessary frontend dependencies.
+- Include any required new runtime files in the release manifest.
+- If a metric cannot be established reliably, display
+  insufficient data and document the limitation.
+
+## 6. Performance
+
+Design for at least 1,300 students and 37 classes.
+
+Use batched queries and reuse shared datasets.
+Avoid N+1 queries per student, teacher, lesson or day.
+Load expensive secondary tabs only when necessary.
+
+Measure dashboard response time, database query count
+and peak memory on representative synthetic data.
+
+## 7. Targeted acceptance tests
+
+Cover:
+- Normal, low-coverage and no-data scenarios.
+- Partial verified school scope.
+- Future/cancelled lessons and conflicting sessions.
+- Co-teacher deduplication.
+- Historical evidence gaps and weighted comparisons.
+- Full-day, partial and uncertain student absence.
+- Dual-role personnel and distinct-person counting.
+- Finance reconciliation and permission isolation.
+- XSS escaping and read-only behavior.
+
+Verify the approved layout and interactions at widths:
+320, 375, 768 and 1280 pixels.
+Check A4 printing.
+
+Add reusable focused regression tests to the existing
+disposable QA infrastructure.
+
+## 8. Scope and checkpoint rules
+
+Do not audit or refactor unrelated modules.
+Do not rerun previous successful PER-TEACH-001 tests
+unless a directly related dependency changes.
+
+Run targeted dashboard tests and syntax checks only.
+Full QA will be executed once at the final release gate.
+
+Create persistent checkpoints after:
+A. Data services and metric definitions.
+B. Dashboard integration and approved UI.
+C. Targeted tests and performance validation.
+
+Resume from the last successful checkpoint if interrupted.
+
+Keep APP_VERSION at 7.13.1 until release approval.
+Preserve the approved 83-table database fingerprint.
+
+Do not commit, push, merge, publish or deploy.
+
+Return a downloadable review archive containing:
+- Complete diff.
+- Targeted test source and results.
+- Real desktop and mobile screenshots.
+- Performance measurements.
+- Metric limitations and checkpoint.
+
+Stop at:
+
+DASH-001 — READY FOR INDEPENDENT REVIEW
